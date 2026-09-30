@@ -12,6 +12,7 @@ let
 in
 with pkgs;
 [
+  dotnet-sdk_8
   clang
   clang-tools
   gnumake

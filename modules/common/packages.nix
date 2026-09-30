@@ -21,6 +21,8 @@ in
   ];
 
   home.sessionVariables = {
+    DOTNET_CLI_TELEMETRY_OPTOUT = "1";
+    DOTNET_SKIP_FIRST_TIME_EXPERIENCE = "1";
     EDITOR = "nvim";
     VISUAL = "nvim";
     PAGER = "less -FR";

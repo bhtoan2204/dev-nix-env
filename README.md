@@ -64,6 +64,60 @@ direnv allow                # automatic nix develop in this repository
 Individual groups can also be installed, for example
 `nix profile install .#go .#base`.
 
+## .NET 8 development with VS Code
+
+The build group includes `dotnet-sdk_8` from the existing pinned nixpkgs. The SDK
+includes the ASP.NET Core runtime and targeting packs; no separate runtime is
+needed. Git, curl, jq, unzip, and OpenSSL are already included. This repository
+contains no application or database configuration, so no database packages are
+added for .NET development.
+
+Enter the environment and launch VS Code from that shell so it inherits the SDK
+path and environment variables:
+
+```bash
+nix develop
+dotnet --version       # expect 8.0.x
+dotnet --list-sdks     # expect an 8.0.x SDK
+dotnet --list-runtimes # includes Microsoft.AspNetCore.App 8.0.x
+cd /path/to/dotnet-project
+code .
+```
+
+Install the VS Code C# Dev Kit (`ms-dotnettools.csdevkit`) and C#
+(`ms-dotnettools.csharp`) extensions for IntelliSense, debugging, test discovery,
+and refactoring. Fully close any existing VS Code process before launching it
+from the shell if it is using an older environment.
+
+In your .NET 8 solution directory, validate the application with:
+
+```bash
+dotnet restore
+dotnet build --no-restore
+dotnet test --no-build
+dotnet run --project path/to/WebApp.csproj --no-build
+```
+
+Replace the project path with the runnable ASP.NET Core project. For a single
+runnable project, `dotnet run` is sufficient. This environment repository has no
+solution or test project of its own. To smoke-test ASP.NET Core independently:
+
+```bash
+smoke_dir="$(mktemp -d)/DotnetSmoke"
+dotnet new web --framework net8.0 --output "$smoke_dir"
+cd "$smoke_dir"
+dotnet restore
+dotnet build --no-restore
+dotnet run --no-build --urls http://127.0.0.1:5080
+# In another development-shell terminal:
+curl --fail http://127.0.0.1:5080
+```
+
+`DOTNET_CLI_TELEMETRY_OPTOUT=1` and `DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1` are
+set in the development shell and Home Manager sessions. Tools-only profile
+installs do not apply session variables; use `nix develop` or Home Manager for
+these defaults.
+
 ## Neovim Go development
 
 Apply the Home Manager configuration once to install the tools and Neovim

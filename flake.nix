@@ -73,6 +73,8 @@
         {
           default = environment.pkgs.mkShell {
             packages = environment.allPackages;
+            DOTNET_CLI_TELEMETRY_OPTOUT = "1";
+            DOTNET_SKIP_FIRST_TIME_EXPERIENCE = "1";
             shellHook = ''
               export GOPATH="''${GOPATH:-$HOME/go}"
               export PATH="$PATH:$GOPATH/bin:$HOME/.local/bin"
