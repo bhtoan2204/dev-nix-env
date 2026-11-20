@@ -2,7 +2,7 @@
 
 with pkgs;
 [
-  go
+  go_1_26
   gopls
   delve
   golangci-lint
@@ -11,7 +11,7 @@ with pkgs;
   gotools
   go-tools
   mockgen
-  nilaway
+  (nilaway.overrideAttrs { doCheck = false; }) # upstream tests fail on nixpkgs 2026-11-19
   gotests
   gomodifytags
   impl
