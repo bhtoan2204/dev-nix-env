@@ -17,19 +17,10 @@ in
 with pkgs;
 [
   kubectl
-  kubectx
-  kubernetes-helm
-  k9s
-  opentofu
   awscli2
   grpcurl
   protobuf
   buf
-  httpie
-  redis
-  postgresql
-  mariadb.client
-  stripe-cli
   inetutils
 ]
 ++ lib.optionals stdenv.hostPlatform.isLinux [
